@@ -24,6 +24,30 @@
           "value": "三盒条件在一个玻色态上检验论文提出的仿射 Yangian 表示。否证该条件便可排除第 VI 节关于生成元和表示同时成立的猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition belongs to the basis. Zero images satisfy either support grade, each coefficient support may be empty, and the Cartan scalar may be zero. Each sum is finite even with infinitely many available mode indices.",
+        "correspondence": {
+          "conclusion": "The positive existential proposition requires the negative-flip image of the fixed bosonic state to equal the sum of the three finite scalar-weighted mode families on that same state.",
+          "correspondence": "A realization of the joint conjecture restricts to the complex span of the plane-partition basis because the mode formulas have finitely many transitions and preserve homogeneous grading as specified. Applying its generator combination at the fixed state supplies witnesses for the frozen proposition. For the Cartan-only specialization stated before Eq. (51), the raising and lowering coefficients can all be zero.",
+          "definitions": "The interlaced layers of Eqs. (23)–(25) give the finite lower-set model and its box grading. Eq. (2b) and the paragraph below it define the negative flip by removable boxes. Eq. (46), the identity column of (A13), and Appendix C give the row–hook–column state with coefficients 1, 2, 1.",
+          "hypotheses": "For every natural index the raising and lowering images at the chosen state have respectively four-box and two-box support. The Cartan image is a complex scalar multiple of the same state. The three coefficient families have finite support.",
+          "reviewer": "site-review-tC2BqVXfyojfuBFoGdHGKyxhfOO_G_E0cvfFiX6acVg",
+          "scope": "The fixed test concerns one vector and one potential. Falsifying the test falsifies the simultaneous assertions by implication. Quantum integrability and the individual operator or representation components considered separately have their own statements.",
+          "source_statement": "In the unnumbered conjecture in arXiv:2005.09103v2, Section VI, p. 8, the authors jointly posit the generator combinations for Γ, Π and both potentials and a MacMahon action on the defined bosonic states. The paragraph before Eq. (51) on p. 9 singles out a Cartan combination for the potentials."
+        },
+        "dependencies": "The Lean file imports only Mathlib modules for complex scalars, finitely supported linear combinations and finite intervals. Its definitions use the given state space, lower-set structure and support grading. The source correspondence follows from the paper’s formulas on the algebraic span.",
+        "domains": "Plane partitions are finite coordinatewise lower sets in the nonnegative integer lattice. The carrier is the algebraic complex span of their basis vectors. Modes are complex-linear endomorphisms indexed by natural numbers including zero.",
+        "evidence": {
+          "audit_sha256": "42d0637c8f54a897fa3580276229f02cb3fe90fe15f498e3b981c5a50644bf9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4dac0edcb9fa638a71de41b632b5444b226fc268532437f20aec2adb9b3a37a9"
+        },
+        "nonvacuity": "The row, hook and column are distinct lower sets in a single layer, each with three boxes. Their stated nonzero coefficients give a concrete nonzero state, and all three local mode restrictions admit zero endomorphisms.",
+        "preparer": "site-publication-c5847b298e0e104e3b18283ed7fa8addacadb3d3",
+        "reviewer": "site-review-tC2BqVXfyojfuBFoGdHGKyxhfOO_G_E0cvfFiX6acVg",
+        "source_sha256": "150b401eabfa3ed334b721787af3980dd3156582cf5512c26f5ec81e000bbb8f",
+        "target_digest": "b9f57b95d40c6252ea427e2ef21fc804d1489fd79041fd1d6e65db090f1e1b99"
+      },
       "source": {
         "authors": [
           "Thiago Araujo",
@@ -36,7 +60,7 @@
         "revision": "c5847b298e0e104e3b18283ed7fa8addacadb3d3",
         "sha256": "150b401eabfa3ed334b721787af3980dd3156582cf5512c26f5ec81e000bbb8f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9f57b95d40c6252ea427e2ef21fc804d1489fd79041fd1d6e65db090f1e1b99"
     }
   }
