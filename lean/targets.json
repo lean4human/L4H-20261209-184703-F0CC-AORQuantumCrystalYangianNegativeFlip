@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184703-F0CC-AORQuantumCrystalYangianNegativeFlip",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P$ be the set of finite lower sets of $\\mathbb{N}^3$ in the coordinatewise order, and let $V=\\mathbb{C}^{(P)}$ be the vector space of finitely supported complex coefficients on $P$, with basis vectors $|\\Lambda\\rangle$ for $\\Lambda\\in P$. On a basis vector, the negative-flip potential acts by $O_-|\\Lambda\\rangle=r(\\Lambda)|\\Lambda\\rangle$, where $r(\\Lambda)$ is the number of boxes that can be removed while leaving a plane partition.\n\nEmbed the Young diagrams $(3)$, $(2,1)$ and $(1,1,1)$ as plane partitions in a single layer. The bosonic state for the identity class of $S_3$ in this layer is\n$$v=|(3)\\rangle+2|(2,1)\\rangle+|(1,1,1)\\rangle.$$\n\nDoes there exist a choice of complex-linear endomorphisms $e_j,f_j,\\varphi_j$ of $V$ for $j\\ge 0$, and finitely supported complex coefficient sequences $(a_j),(b_j),(c_j)$, such that for every $j$, $e_jv$ is supported on four-box plane partitions, $f_jv$ is supported on two-box plane partitions, and $\\varphi_jv=t_jv$ for some $t_j\\in\\mathbb{C}$, and the following equality holds?\n\n$$O_-v=\\sum_{j\\ge 0} a_j e_jv+\\sum_{j\\ge 0} b_j f_jv+\\sum_{j\\ge 0} c_j\\varphi_jv.$$",
+          "title": "Araujo–Orlando–Reffert’s affine Yangian conjecture for the three-box negative-flip potential",
+          "value": "The three-box condition tests the proposed affine Yangian identification on a single bosonic state. A refutation rules out the simultaneous generator and representation requirements as stated in §VI."
+        },
+        "zh": {
+          "statement": "设 $P$ 为 $\\mathbb{N}^3$ 在逐坐标偏序下的有限下集所成的集合，令 $V=\\mathbb{C}^{(P)}$ 为 $P$ 上的有限支撑复系数向量空间，以 $|\\Lambda\\rangle$（$\\Lambda\\in P$）为基向量。负翻转势在基向量上作用为 $O_-|\\Lambda\\rangle=r(\\Lambda)|\\Lambda\\rangle$，其中 $r(\\Lambda)$ 是删去后仍保持平面分拆的盒子数。\n\n将杨图 $(3)$、$(2,1)$ 和 $(1,1,1)$ 嵌入同一层，视为平面分拆。该层中 $S_3$ 恒等共轭类对应的玻色态为\n$$v=|(3)\\rangle+2|(2,1)\\rangle+|(1,1,1)\\rangle.$$\n\n是否存在 $V$ 上的复线性自同态族 $e_j,f_j,\\varphi_j$（$j\\ge 0$）以及有限支撑的复系数序列 $(a_j),(b_j),(c_j)$，使得对每个 $j$，$e_jv$ 的支撑只含四盒平面分拆，$f_jv$ 的支撑只含两盒平面分拆，且存在 $t_j\\in\\mathbb{C}$ 使 $\\varphi_jv=t_jv$，并且下式成立？\n\n$$O_-v=\\sum_{j\\ge 0} a_j e_jv+\\sum_{j\\ge 0} b_j f_jv+\\sum_{j\\ge 0} c_j\\varphi_jv$$。",
+          "title": "Araujo–Orlando–Reffert 仿射 Yangian 猜想的三盒负翻转势条件",
+          "value": "三盒条件在一个玻色态上检验论文提出的仿射 Yangian 表示。否证该条件便可排除第 VI 节关于生成元和表示同时成立的猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thiago Araujo",
+          "Domenico Orlando",
+          "Susanne Reffert"
+        ],
+        "locator": "arXiv:2005.09103v2, §VI, p. 8, the unnumbered conjecture beginning “The growth operators” and Eqs. (46), (49), (50). The paragraph leading to Eq. (51), p. 9, singles out the potential terms.",
+        "path": "README.md",
+        "prior_credit": "Araujo, Orlando and Reffert proposed the affine Yangian identification in the 2020 preprint and retained it as a conjecture in v2. TrureTuring formalized a refutation of the necessary three-box condition for the negative-flip potential in the cited fixed declaration.",
+        "revision": "c5847b298e0e104e3b18283ed7fa8addacadb3d3",
+        "sha256": "150b401eabfa3ed334b721787af3980dd3156582cf5512c26f5ec81e000bbb8f"
+      },
+      "state": "preparing",
+      "target_digest": "b9f57b95d40c6252ea427e2ef21fc804d1489fd79041fd1d6e65db090f1e1b99"
+    }
+  }
 }
