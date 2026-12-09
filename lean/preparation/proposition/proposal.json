@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ be the set of finite lower sets of $\\mathbb{N}^3$ in the coordinatewise order",
+      "id": "plane-partitions",
+      "lean_fragment": "abbrev QuantumCrystal.PlanePartition : Type :=\n  {s : Finset (ℕ × ℕ × ℕ) // IsLowerSet (s : Set (ℕ × ℕ × ℕ))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $V=\\mathbb{C}^{(P)}$ be the vector space of finitely supported complex coefficients on $P$, with basis vectors $|\\Lambda\\rangle$ for $\\Lambda\\in P$",
+      "id": "state-space",
+      "lean_fragment": "abbrev QuantumCrystal.State : Type := QuantumCrystal.PlanePartition →₀ ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On a basis vector, the negative-flip potential acts by $O_-|\\Lambda\\rangle=r(\\Lambda)|\\Lambda\\rangle$, where $r(\\Lambda)$ is the number of boxes that can be removed while leaving a plane partition.",
+      "id": "negative-flip",
+      "lean_fragment": "noncomputable def QuantumCrystal.potentialMinus :\n    QuantumCrystal.State →ₗ[ℂ] QuantumCrystal.State :=\n  Finsupp.linearCombination ℂ\n    (fun Λ => Finsupp.single Λ (QuantumCrystal.removableCount Λ : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Embed the Young diagrams $(3)$, $(2,1)$ and $(1,1,1)$ as plane partitions in a single layer. The bosonic state for the identity class of $S_3$ in this layer is\n$$v=|(3)\\rangle+2|(2,1)\\rangle+|(1,1,1)\\rangle.$$",
+      "id": "three-box-state",
+      "lean_fragment": "noncomputable def QuantumCrystal.bosonicIdentityThree : QuantumCrystal.State :=\n  Finsupp.single QuantumCrystal.row 1 + 2 • Finsupp.single QuantumCrystal.hook 1 +\n    Finsupp.single QuantumCrystal.column 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a choice of complex-linear endomorphisms $e_j,f_j,\\varphi_j$ of $V$ for $j\\ge 0$, and finitely supported complex coefficient sequences $(a_j),(b_j),(c_j)$",
+      "id": "mode-and-coefficient-quantifiers",
+      "lean_fragment": "  ∃ (e f φ : ℕ → QuantumCrystal.State →ₗ[ℂ] QuantumCrystal.State)\n    (a b c : ℕ →₀ ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $j$, $e_jv$ is supported on four-box plane partitions",
+      "id": "raising-grade",
+      "lean_fragment": "    (∀ j, QuantumCrystal.IsGrade 4 (e j QuantumCrystal.bosonicIdentityThree)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f_jv$ is supported on two-box plane partitions",
+      "id": "lowering-grade",
+      "lean_fragment": "    (∀ j, QuantumCrystal.IsGrade 2 (f j QuantumCrystal.bosonicIdentityThree)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\varphi_jv=t_jv$ for some $t_j\\in\\mathbb{C}$",
+      "id": "cartan-eigenvector",
+      "lean_fragment": "    (∀ j, ∃ t : ℂ,\n      φ j QuantumCrystal.bosonicIdentityThree = t • QuantumCrystal.bosonicIdentityThree) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$O_-v=\\sum_{j\\ge 0} a_j e_jv+\\sum_{j\\ge 0} b_j f_jv+\\sum_{j\\ge 0} c_j\\varphi_jv.$$",
+      "id": "finite-combination-equality",
+      "lean_fragment": "    QuantumCrystal.potentialMinus QuantumCrystal.bosonicIdentityThree =\n      (a.sum fun j x => x • e j QuantumCrystal.bosonicIdentityThree) +\n      (b.sum fun j x => x • f j QuantumCrystal.bosonicIdentityThree) +\n      (c.sum fun j x => x • φ j QuantumCrystal.bosonicIdentityThree)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5847b298e0e104e3b18283ed7fa8addacadb3d3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition isolates the finite-combination identity at the single-layer identity-class state. It permits arbitrary complex-linear maps subject to the grade and eigenvector consequences of Eqs. (49)–(50).",
+      "credit": "Thiago Araujo, Domenico Orlando and Susanne Reffert proposed the joint conjecture in their 2020 preprint and retained it in arXiv:2005.09103v2, dated January 2021. TrureTuring supplies the formal refutation of the frozen necessary condition.",
+      "motivation": "Testing the negative-flip potential on one three-box bosonic state probes the joint conjecture in Section VI that the crystal operators are Yangian combinations and the paper’s bosonic basis realizes the MacMahon representation.",
+      "statement": "Let $P$ be the set of finite lower sets of $\\mathbb{N}^3$ in the coordinatewise order, and let $V=\\mathbb{C}^{(P)}$ be the vector space of finitely supported complex coefficients on $P$, with basis vectors $|\\Lambda\\rangle$ for $\\Lambda\\in P$. On a basis vector, the negative-flip potential acts by $O_-|\\Lambda\\rangle=r(\\Lambda)|\\Lambda\\rangle$, where $r(\\Lambda)$ is the number of boxes that can be removed while leaving a plane partition.\n\nEmbed the Young diagrams $(3)$, $(2,1)$ and $(1,1,1)$ as plane partitions in a single layer. The bosonic state for the identity class of $S_3$ in this layer is\n$$v=|(3)\\rangle+2|(2,1)\\rangle+|(1,1,1)\\rangle.$$\n\nDoes there exist a choice of complex-linear endomorphisms $e_j,f_j,\\varphi_j$ of $V$ for $j\\ge 0$, and finitely supported complex coefficient sequences $(a_j),(b_j),(c_j)$, such that for every $j$, $e_jv$ is supported on four-box plane partitions, $f_jv$ is supported on two-box plane partitions, and $\\varphi_jv=t_jv$ for some $t_j\\in\\mathbb{C}$, and the following equality holds?\n\n$$O_-v=\\sum_{j\\ge 0} a_j e_jv+\\sum_{j\\ge 0} b_j f_jv+\\sum_{j\\ge 0} c_j\\varphi_jv.$$",
+      "title": "Araujo–Orlando–Reffert’s affine Yangian conjecture for the three-box negative-flip potential"
+    },
+    "zh": {
+      "contribution": "冻结命题提取单层恒等共轭类态上的有限线性组合等式。三族复线性自同态在该态上满足式 (49)–(50) 导出的盒数分次及本征向量条件。",
+      "credit": "Thiago Araujo、Domenico Orlando 和 Susanne Reffert 在 2020 年预印本提出合取猜想，并在 arXiv:2005.09103v2 中保留该猜想，期刊论文发表于 2021 年。TrureTuring 提供了冻结必要条件的形式化否证。",
+      "motivation": "在一个三盒玻色态上检验负翻转势，可以检验论文第 VI 节的合取猜想，其中要求晶体算子是仿射 Yangian 生成元的线性组合，并要求论文的玻色态实现 MacMahon 表示。",
+      "statement": "设 $P$ 为 $\\mathbb{N}^3$ 在逐坐标偏序下的有限下集所成的集合，令 $V=\\mathbb{C}^{(P)}$ 为 $P$ 上的有限支撑复系数向量空间，以 $|\\Lambda\\rangle$（$\\Lambda\\in P$）为基向量。负翻转势在基向量上作用为 $O_-|\\Lambda\\rangle=r(\\Lambda)|\\Lambda\\rangle$，其中 $r(\\Lambda)$ 是删去后仍保持平面分拆的盒子数。\n\n将杨图 $(3)$、$(2,1)$ 和 $(1,1,1)$ 嵌入同一层，视为平面分拆。该层中 $S_3$ 恒等共轭类对应的玻色态为\n$$v=|(3)\\rangle+2|(2,1)\\rangle+|(1,1,1)\\rangle.$$\n\n是否存在 $V$ 上的复线性自同态族 $e_j,f_j,\\varphi_j$（$j\\ge 0$）以及有限支撑的复系数序列 $(a_j),(b_j),(c_j)$，使得对每个 $j$，$e_jv$ 的支撑只含四盒平面分拆，$f_jv$ 的支撑只含两盒平面分拆，且存在 $t_j\\in\\mathbb{C}$ 使 $\\varphi_jv=t_jv$，并且下式成立？\n\n$$O_-v=\\sum_{j\\ge 0} a_j e_jv+\\sum_{j\\ge 0} b_j f_jv+\\sum_{j\\ge 0} c_j\\varphi_jv$$。",
+      "title": "Araujo–Orlando–Reffert 仿射 Yangian 猜想的三盒负翻转势条件"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184703-F0CC-AORQuantumCrystalYangianNegativeFlip",
+  "review_scope": {
+    "boundary_cases": "The empty partition belongs to the basis. Zero images satisfy either support grade, each coefficient support may be empty, and the Cartan scalar may be zero. Each sum is finite even with infinitely many available mode indices.",
+    "correspondence": {
+      "conclusion": "The positive existential proposition requires the negative-flip image of the fixed bosonic state to equal the sum of the three finite scalar-weighted mode families on that same state.",
+      "correspondence": "A realization of the joint conjecture restricts to the complex span of the plane-partition basis because the mode formulas have finitely many transitions and preserve homogeneous grading as specified. Applying its generator combination at the fixed state supplies witnesses for the frozen proposition. For the Cartan-only specialization stated before Eq. (51), the raising and lowering coefficients can all be zero.",
+      "definitions": "The interlaced layers of Eqs. (23)–(25) give the finite lower-set model and its box grading. Eq. (2b) and the paragraph below it define the negative flip by removable boxes. Eq. (46), the identity column of (A13), and Appendix C give the row–hook–column state with coefficients 1, 2, 1.",
+      "hypotheses": "For every natural index the raising and lowering images at the chosen state have respectively four-box and two-box support. The Cartan image is a complex scalar multiple of the same state. The three coefficient families have finite support.",
+      "reviewer": "site-review-tC2BqVXfyojfuBFoGdHGKyxhfOO_G_E0cvfFiX6acVg",
+      "scope": "The fixed test concerns one vector and one potential. Falsifying the test falsifies the simultaneous assertions by implication. Quantum integrability and the individual operator or representation components considered separately have their own statements.",
+      "source_statement": "In the unnumbered conjecture in arXiv:2005.09103v2, Section VI, p. 8, the authors jointly posit the generator combinations for Γ, Π and both potentials and a MacMahon action on the defined bosonic states. The paragraph before Eq. (51) on p. 9 singles out a Cartan combination for the potentials."
+    },
+    "dependencies": "The Lean file imports only Mathlib modules for complex scalars, finitely supported linear combinations and finite intervals. Its definitions use the given state space, lower-set structure and support grading. The source correspondence follows from the paper’s formulas on the algebraic span.",
+    "domains": "Plane partitions are finite coordinatewise lower sets in the nonnegative integer lattice. The carrier is the algebraic complex span of their basis vectors. Modes are complex-linear endomorphisms indexed by natural numbers including zero.",
+    "nonvacuity": "The row, hook and column are distinct lower sets in a single layer, each with three boxes. Their stated nonzero coefficients give a concrete nonzero state, and all three local mode restrictions admit zero endomorphisms.",
+    "preparer": "site-publication-c5847b298e0e104e3b18283ed7fa8addacadb3d3",
+    "reviewer": "site-review-tC2BqVXfyojfuBFoGdHGKyxhfOO_G_E0cvfFiX6acVg",
+    "source_sha256": "150b401eabfa3ed334b721787af3980dd3156582cf5512c26f5ec81e000bbb8f",
+    "target_digest": "b9f57b95d40c6252ea427e2ef21fc804d1489fd79041fd1d6e65db090f1e1b99"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thiago Araujo",
+      "Domenico Orlando",
+      "Susanne Reffert"
+    ],
+    "locator": "arXiv:2005.09103v2, §VI, p. 8, the unnumbered conjecture beginning “The growth operators” and Eqs. (46), (49), (50). The paragraph leading to Eq. (51), p. 9, singles out the potential terms.",
+    "path": "README.md",
+    "prior_credit": "Araujo, Orlando and Reffert proposed the affine Yangian identification in the 2020 preprint and retained it as a conjecture in v2. TrureTuring formalized a refutation of the necessary three-box condition for the negative-flip potential in the cited fixed declaration.",
+    "revision": "c5847b298e0e104e3b18283ed7fa8addacadb3d3",
+    "sha256": "150b401eabfa3ed334b721787af3980dd3156582cf5512c26f5ec81e000bbb8f"
+  },
+  "source_digest": "150b401eabfa3ed334b721787af3980dd3156582cf5512c26f5ec81e000bbb8f",
+  "sources": {
+    "README.md": {
+      "sha256": "150b401eabfa3ed334b721787af3980dd3156582cf5512c26f5ec81e000bbb8f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.LinearAlgebra.Finsupp.LinearCombination\nimport Mathlib.Order.Interval.Finset.Nat\n\n/-- Plane partitions are finite lower sets in the product order on three coordinates. -/\nabbrev QuantumCrystal.PlanePartition : Type :=\n  {s : Finset (ℕ × ℕ × ℕ) // IsLowerSet (s : Set (ℕ × ℕ × ℕ))}\n\ndef QuantumCrystal.boxCount (Λ : QuantumCrystal.PlanePartition) : ℕ := Λ.1.card\n\n/-- A box is removable precisely when no different box lies above it. -/\ndef QuantumCrystal.removableCount (Λ : QuantumCrystal.PlanePartition) : ℕ :=\n  (Λ.1.filter fun p => ∀ q ∈ Λ.1, p ≤ q → q = p).card\n\nabbrev QuantumCrystal.State : Type := QuantumCrystal.PlanePartition →₀ ℂ\n\ndef QuantumCrystal.IsGrade (n : ℕ) (u : QuantumCrystal.State) : Prop :=\n  ∀ Λ ∈ u.support, QuantumCrystal.boxCount Λ = n\n\n/-- The negative-flip potential of (2b) counts removable boxes on each basis state. -/\nnoncomputable def QuantumCrystal.potentialMinus :\n    QuantumCrystal.State →ₗ[ℂ] QuantumCrystal.State :=\n  Finsupp.linearCombination ℂ\n    (fun Λ => Finsupp.single Λ (QuantumCrystal.removableCount Λ : ℂ))\n\nprivate def QuantumCrystal.row : QuantumCrystal.PlanePartition :=\n  ⟨{(0, 0, 0), (1, 0, 0), (2, 0, 0)}, by\n    intro p q hqp hp\n    have lower : ∀ p ∈ ({(0, 0, 0), (1, 0, 0), (2, 0, 0)} :\n        Finset (ℕ × ℕ × ℕ)), Finset.Iic p ⊆\n          {(0, 0, 0), (1, 0, 0), (2, 0, 0)} := by decide\n    exact lower p hp (Finset.mem_Iic.mpr hqp)⟩\n\nprivate def QuantumCrystal.hook : QuantumCrystal.PlanePartition :=\n  ⟨{(0, 0, 0), (1, 0, 0), (0, 1, 0)}, by\n    intro p q hqp hp\n    have lower : ∀ p ∈ ({(0, 0, 0), (1, 0, 0), (0, 1, 0)} :\n        Finset (ℕ × ℕ × ℕ)), Finset.Iic p ⊆\n          {(0, 0, 0), (1, 0, 0), (0, 1, 0)} := by decide\n    exact lower p hp (Finset.mem_Iic.mpr hqp)⟩\n\nprivate def QuantumCrystal.column : QuantumCrystal.PlanePartition :=\n  ⟨{(0, 0, 0), (0, 1, 0), (0, 2, 0)}, by\n    intro p q hqp hp\n    have lower : ∀ p ∈ ({(0, 0, 0), (0, 1, 0), (0, 2, 0)} :\n        Finset (ℕ × ℕ × ℕ)), Finset.Iic p ⊆\n          {(0, 0, 0), (0, 1, 0), (0, 2, 0)} := by decide\n    exact lower p hp (Finset.mem_Iic.mpr hqp)⟩\n\n/-- The single-layer identity-class state of S₃: the coefficients 1, 2, 1 are χ_λ\non the identity class in (A13), as in (46) and Appendix C of arXiv:2005.09103v2. -/\nnoncomputable def QuantumCrystal.bosonicIdentityThree : QuantumCrystal.State :=\n  Finsupp.single QuantumCrystal.row 1 + 2 • Finsupp.single QuantumCrystal.hook 1 +\n    Finsupp.single QuantumCrystal.column 1\n\n/-- The grade and eigenvector consequences of (49)--(50), and the conjectured finite\nlinear combination for the negative-flip potential, restricted to the identity-class state. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (e f φ : ℕ → QuantumCrystal.State →ₗ[ℂ] QuantumCrystal.State)\n    (a b c : ℕ →₀ ℂ),\n    (∀ j, QuantumCrystal.IsGrade 4 (e j QuantumCrystal.bosonicIdentityThree)) ∧\n    (∀ j, QuantumCrystal.IsGrade 2 (f j QuantumCrystal.bosonicIdentityThree)) ∧\n    (∀ j, ∃ t : ℂ,\n      φ j QuantumCrystal.bosonicIdentityThree = t • QuantumCrystal.bosonicIdentityThree) ∧\n    QuantumCrystal.potentialMinus QuantumCrystal.bosonicIdentityThree =\n      (a.sum fun j x => x • e j QuantumCrystal.bosonicIdentityThree) +\n      (b.sum fun j x => x • f j QuantumCrystal.bosonicIdentityThree) +\n      (c.sum fun j x => x • φ j QuantumCrystal.bosonicIdentityThree)\n",
+    "state": "preparing",
+    "target_digest": "b9f57b95d40c6252ea427e2ef21fc804d1489fd79041fd1d6e65db090f1e1b99"
+  },
+  "target_id": "proposition"
+}

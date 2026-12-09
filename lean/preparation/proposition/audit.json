@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coordinate origin is zero and the empty finite set supplies the vacuum configuration.",
+      "clause": "plane-partitions",
+      "conclusion": "The subtype encodes exactly a finite collection of boxes satisfying the plane-partition constraints.",
+      "definitions": "Slice a lower set by its third coordinate. Each slice is a Young diagram and successive slices are nested, yielding the interlaced layers of Eq. (23).",
+      "dependencies": "This translation uses the natural-number product order and the finite-set predicate IsLowerSet.",
+      "hypotheses": "Every indexed partition is finite and contains all coordinatewise predecessors of its boxes.",
+      "nonvacuity": "The singleton containing the origin and the empty configuration are both valid lower sets.",
+      "quantifiers": "The basis index ranges over all finite lower sets of triples of natural numbers.",
+      "scope_and_credit": "Section V, p. 6, Eqs. (23)–(25) specify the interlaced layers. The finite lower-set formulation is the Lean encoding of those configurations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients are allowed at any partition. The zero vector has empty support.",
+      "clause": "state-space",
+      "conclusion": "The algebraic complex span of the kets is the vector space modeled by QuantumCrystal.State.",
+      "definitions": "A single basis ket corresponds to Finsupp.single at its partition with complex coefficient one.",
+      "dependencies": "The construction uses the Finsupp complex vector space on the previously defined lower-set subtype.",
+      "hypotheses": "The Lean carrier enforces finite support and the coordinate scalars belong to the complex field.",
+      "nonvacuity": "A unit coefficient at the empty configuration gives a nonzero vacuum basis vector.",
+      "quantifiers": "A vector assigns a complex coefficient to each partition, with only finitely many nonzero coefficients.",
+      "scope_and_credit": "The authors use plane-partition basis states in §V and §VI. The algebraic span suffices for the finite transitions and state used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are zero negative flips at the vacuum. Any nonempty partition uses its own count of maximal boxes.",
+      "clause": "negative-flip",
+      "conclusion": "The output at a basis ket keeps the same partition index and scales its coefficient by the complex image of the removal count.",
+      "definitions": "A removable box is a maximal element of the lower set. The filter in removableCount counts exactly those boxes.",
+      "dependencies": "The definition uses the cardinality in removableCount and the linear extension Finsupp.linearCombination.",
+      "hypotheses": "Removing a maximal element preserves downward closure. A remaining strict successor of a removed box would violate closure.",
+      "nonvacuity": "The one-box partition has one removable box and its ket is fixed by the potential.",
+      "quantifiers": "The basis action is specified for every plane partition and extended complex-linearly to every state.",
+      "scope_and_credit": "The operator comes from §II, p. 2, Eq. (2b) and its explanation. Appendix B, p. 11, illustrates the potential by composing removal and restoration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty layers contribute the vacuum factor. Each of the three distinct kets has grade three in the original basis.",
+      "clause": "three-box-state",
+      "conclusion": "The inverse character transform gives coefficients 1, 2, 1 in row–hook–column order, as encoded by the three Finsupp terms.",
+      "definitions": "The three Lean diagrams in the plane with third coordinate zero are the row (3), hook (2,1), and column (1,1,1).",
+      "dependencies": "Eq. (46) uses the character values without the normalization from the forward transform. The identity column of (A13) gives the three values.",
+      "hypotheses": "The remaining layers are empty. The identity-class cycle vector for the occupied layer is (3,0,0,…), with weight three.",
+      "nonvacuity": "The coefficient of the row ket is one, so the specified vector is nonzero.",
+      "quantifiers": "The statement fixes one bosonic vector from the identity class in one occupied layer.",
+      "scope_and_credit": "The source state is the single-layer S₃ identity member of the authors’ transform in §VI and Appendix C, pp. 11–12, around Eq. (C2b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero is included. An individual coefficient or an entire coefficient family may be zero.",
+      "clause": "mode-and-coefficient-quantifiers",
+      "conclusion": "This binder starts the positive existence statement with the same objects and ordering of quantifiers as the manuscript.",
+      "definitions": "Each operator is an endomorphism of the same complex state space. The coefficient functions range over ℕ →₀ ℂ.",
+      "dependencies": "The Lean function, linear-map and Finsupp types supply exactly the endomorphism and finite coefficient domains.",
+      "hypotheses": "The later support and eigenvector restrictions apply to every index in each chosen family.",
+      "nonvacuity": "The operator and coefficient types have zero inhabitants, so the binder domains are populated.",
+      "quantifiers": "One existential quantifier ranges over three whole natural-indexed operator families and three independent finitely supported scalar sequences.",
+      "scope_and_credit": "Section VI, p. 8, defines generators indexed by j ≥ 0. The frozen clause permits all complex-linear maps with the stated local effects and uses finite linear combinations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An identically zero image has empty support and satisfies the grade requirement.",
+      "clause": "raising-grade",
+      "conclusion": "In the original basis the output is supported entirely on four-box configurations.",
+      "definitions": "IsGrade 4 says that every partition index carrying a nonzero coefficient in the output has boxCount 4.",
+      "dependencies": "Eq. (49) gives one-box growth and Eq. (46) with the grading discussion following it preserves box count.",
+      "hypotheses": "The input v is homogeneous of grade three and Eq. (49) raises the homogeneous degree by one.",
+      "nonvacuity": "There are four-box partitions, including the row of length four, so the grade is a genuine subspace.",
+      "quantifiers": "The raising condition is imposed for every natural index j once the operator families have been chosen.",
+      "scope_and_credit": "The target retains the grading consequence at v of the proposed MacMahon action in §VI.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A lowering mode may send v to zero and its empty support satisfies the grade condition.",
+      "clause": "lowering-grade",
+      "conclusion": "In the original basis the output is supported entirely on two-box configurations.",
+      "definitions": "IsGrade 2 requires every nonzero basis coefficient of the output to be indexed by a two-box plane partition.",
+      "dependencies": "The comparison uses QuantumCrystal.IsGrade and boxCount, and the grading preservation of the transformation in §VI.",
+      "hypotheses": "The fixed input has grade three and the lowering formula in Eq. (49) removes one box.",
+      "nonvacuity": "Two-box partitions exist, including the row of length two, so the grade is a genuine subspace.",
+      "quantifiers": "The same manuscript phrase for every j governs the lowering family over all natural indices.",
+      "scope_and_credit": "The clause takes the local lowering consequence of the MacMahon action as given by Eq. (49), p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar may be zero. The formula includes zero Cartan images and indices with zero coefficients.",
+      "clause": "cartan-eigenvector",
+      "conclusion": "The output on v belongs to the complex line spanned by v for each index.",
+      "definitions": "The dot in Lean is scalar multiplication of the fixed bosonic state by the complex eigenvalue.",
+      "dependencies": "The statement uses the Finsupp scalar action and the explicit bosonic vector obtained from Eq. (46).",
+      "hypotheses": "Eq. (50) makes the Cartan modes act diagonally on the paper’s bosonic basis, which includes v.",
+      "nonvacuity": "The state has a nonzero row coefficient, so its complex line is genuinely one-dimensional.",
+      "quantifiers": "For every natural j there exists a complex scalar. That scalar may vary with j.",
+      "scope_and_credit": "The diagonal action is the one recorded in Eq. (50), p. 8. The frozen condition specializes it to a single fixed state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty support gives a zero term. The combination restricted to Cartan modes is included by taking a and b zero.",
+      "clause": "finite-combination-equality",
+      "conclusion": "The equality in the complex state space puts the negative-flip image on the left and the three weighted families on the right.",
+      "definitions": "In each Finsupp.sum, x is the complex coefficient at index j and multiplies the corresponding mode image.",
+      "dependencies": "The statement uses the lower-set potential, the frozen bosonic state and the Finsupp sums with ordinary vector addition.",
+      "hypotheses": "The chosen families satisfy all three mode conditions and each of the three sums uses its own finite coefficient support.",
+      "nonvacuity": "The left side is a fixed, defined vector on a nonzero state. The mode hypotheses admit witnesses even before imposing the equality.",
+      "quantifiers": "The equality is part of the positive existential claim and uses the same global coefficient witnesses and the fixed v.",
+      "scope_and_credit": "The joint conjecture on p. 8 implies this equality, and the paragraph before Eq. (51), p. 9, specifies the Cartan case. The fixed TrureTuring result proves the negation of the displayed existential proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4dac0edcb9fa638a71de41b632b5444b226fc268532437f20aec2adb9b3a37a9",
+  "repository": "lean4human/L4H-20261209-184703-F0CC-AORQuantumCrystalYangianNegativeFlip",
+  "reviewer_operation": "site-review-tC2BqVXfyojfuBFoGdHGKyxhfOO_G_E0cvfFiX6acVg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript specifies the basis and finite-support state space, the negative-flip operator, the particular three-box identity-class state, the existential mode and coefficient families, their three local conditions, and the resulting finite-combination equality. Each part is attached to an exact passage in the frozen manuscript and a corresponding fragment of Target.lean. The prose assumptions restate the basis, locality and finite-support requirements carried by these clauses. The wider joint conjecture implies the frozen statement by restricting to this state and using Eqs. (49)–(50), with the Cartan-only combination as an included case.",
+  "source_digest": "150b401eabfa3ed334b721787af3980dd3156582cf5512c26f5ec81e000bbb8f",
+  "target_id": "proposition"
+}
